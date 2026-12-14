@@ -1,0 +1,47 @@
+{
+  "especies": {
+    "gecko-leopardo": {
+      "nombre": "Gecko leopardo",
+      "nombreCientifico": "Eublepharis macularius",
+      "tempMin": 26,
+      "tempMax": 32,
+      "humMin": 30,
+      "humMax": 40
+    },
+    "piton-bola": {
+      "nombre": "Pitón bola",
+      "nombreCientifico": "Python regius",
+      "tempMin": 26,
+      "tempMax": 32,
+      "humMin": 50,
+      "humMax": 60
+    },
+    "dragon-barbudo": {
+      "nombre": "Dragón barbudo",
+      "nombreCientifico": "Pogona vitticeps",
+      "tempMin": 24,
+      "tempMax": 35,
+      "humMin": 30,
+      "humMax": 40
+    }
+  },
+  "sujetos": {
+    "sujeto-001": {
+      "nombre": "Sujeto 001",
+      "especieId": "gecko-leopardo",
+      "terrarioId": "terrario-1",
+      "asignaciones": {
+        "a1": { "terrarioId": "terrario-1", "desde": 1797206400000 }
+      }
+    }
+  },
+  "terrarios": {
+    "terrario-1": {
+      "nombre": "Terrario 1",
+      "especieId": "gecko-leopardo",
+      "sujetoId": "sujeto-001",
+      "modo": "manual",
+      "comandos": { "calefactor": false, "nebulizador": false }
+    }
+  }
+}
