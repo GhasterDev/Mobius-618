@@ -1,0 +1,46 @@
+{
+  "rules": {
+    ".read": "auth != null",
+    ".write": false,
+
+    "terrarios": {
+      "$terrarioId": {
+        ".write": "auth != null",
+        "comandos": {
+          "calefactor": { ".validate": "newData.isBoolean()" },
+          "nebulizador": { ".validate": "newData.isBoolean()" }
+        },
+        "modo": { ".validate": "newData.val() === 'manual' || newData.val() === 'automatico'" }
+      }
+    },
+    "especies": {
+      "$especieId": {
+        ".write": "auth != null",
+        ".validate": "newData.hasChildren(['nombre', 'tempMin', 'tempMax', 'humMin', 'humMax'])"
+      }
+    },
+    "sujetos": {
+      "$sujetoId": { ".write": "auth != null" }
+    },
+    "historial": {
+      "$terrarioId": {
+        ".indexOn": ["ts"],
+        "$punto": {
+          ".write": "auth != null && !data.exists()",
+          ".validate": "newData.hasChildren(['temperatura', 'humedad', 'ts'])"
+        }
+      }
+    },
+    "alertas": {
+      "$terrarioId": {
+        ".indexOn": ["ts"]
+      }
+    },
+    "usuarios": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    }
+  }
+}

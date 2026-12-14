@@ -1,0 +1,12 @@
+# Secretos del firmware
+firmware/**/config.h
+
+# Firebase
+.firebase/
+*.log
+functions/node_modules/
+
+# Editores / SO
+.DS_Store
+.idea/
+.vscode/
